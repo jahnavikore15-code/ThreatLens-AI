@@ -1,0 +1,21 @@
+THREATLENS AI - START HERE
+
+1) Install Python 3.10+ and Node.js 20+.
+2) Open VS Code and open this ThreatLens-AI folder.
+3) Terminal 1 (Backend):
+   cd backend
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   copy .env.example .env
+   uvicorn app.main:app --reload --port 8000
+4) Terminal 2 (Frontend):
+   cd frontend
+   npm install
+   copy .env.example .env
+   npm run dev
+5) Open http://localhost:5173 and click "Generate Synthetic Threats" or "Load Sample Logs".
+
+For real Elastic Cloud storage, set ELASTICSEARCH_URL and ELASTICSEARCH_API_KEY in backend/.env.
+For OpenAI explanations, set OPENAI_API_KEY in backend/.env (otherwise the rules-based fallback engine is used).
+Read README.md for Elasticsearch Cloud setup, Vercel/Render deployment, API docs, and demo video instructions.
