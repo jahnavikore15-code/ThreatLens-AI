@@ -16,7 +16,8 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://threat-lens-dg6rk0tkv-jahnavikore15-7271s-projects.vercel.app"
+        "https://threat-lens-ai-1.vercel.app",
+        "https://threat-lens-dg6rk0tkv-jahnavikore15-7271s-projects.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
