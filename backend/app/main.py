@@ -6,16 +6,18 @@ from .elastic import ElasticsearchUnavailableError, elastic_status
 from .routes import alerts, dashboard, events, security
 
 
-
 app = FastAPI(
     title="ThreatLens AI – Intelligent Cyber Threat Detection API",
     description="AI-powered cybersecurity telemetry ingestion, Elasticsearch search, threat scoring, and incident explanation API.",
     version="2.0.0",
 )
 
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=CORS_ORIGINS or ["*"],
+    allow_origins=[
+        "https://threat-lens-dg6rk0tkv-jahnavikore15-7271s-projects.vercel.app"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
