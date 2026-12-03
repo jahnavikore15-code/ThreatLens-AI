@@ -337,7 +337,7 @@ ThreatLens AI follows security-conscious development practices.
 
 ## 🔗 Project Links
 
-**Live Demo:**
+**Live Demo:** https://youtu.be/tKjACjHEirU?si=7zI7lIM_LiUAIM5m
 
 **Live Application:** https://vercel.com/jahnavikore15-7271s-projects/threat-lens-ai-1
 
