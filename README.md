@@ -1,249 +1,367 @@
-# ThreatLens AI – Intelligent Cyber Threat Detection
+# 🛡️ ThreatLens AI — Intelligent Cyber Threat Detection
 
 > **See the Threat. Understand the Risk. Act Before It's Too Late.**
 
-ThreatLens AI is a full-stack AI-powered cybersecurity monitoring and threat detection platform. It ingests system security telemetry, indexes and searches logs with **Elasticsearch** (`threatlens-events`), scores threats using a transparent behavioral detection engine (brute-force login, multiple failed logins, suspicious IP intelligence, unusual access), generates threat explanations via **OpenAI API** (with a deterministic rules-based fallback), and visualizes threats in a futuristic **React + TypeScript + Tailwind CSS + Three.js / React Three Fiber** dashboard.
+ThreatLens AI is an AI-powered cybersecurity monitoring and threat detection platform designed to identify suspicious activities, analyze security events, and help security teams respond to potential cyber threats.
+
+The application processes system security telemetry, detects suspicious behavioral patterns, assigns risk scores, and generates AI-powered threat explanations.
+
+The system combines three major capabilities:
+
+- Behavioral Threat Detection Engine
+- Elasticsearch-Powered Security Monitoring
+- AI-Based Threat Analysis
+
+ThreatLens AI uses FastAPI for backend processing, Elasticsearch for security event storage, and OpenAI API for intelligent threat explanations, with a deterministic rules-based fallback.
 
 ---
 
-## Key Features
+## 🚀 Live Demo
 
-- **Interactive 3D Cyber Defense Visuals**:
-  - Rotating armored **3D Cyber Shield** on the SOC Command Center hero (`CyberShieldScene.tsx`) with orbital radar rings, pointer parallax, and hover glow.
-  - Interactive **3D Threat Globe** (`ThreatGlobeScene.tsx`) with glowing geolocated threat markers, moving network attack arcs toward the SOC core, floating particles, and hover inspection tooltips.
-- **5 Core SOC Metrics**: Total security events, Critical threats, High-risk activities, Blocked IP addresses, and Threat detection percentage.
-- **Live Security Event Monitoring & Explorer**:
-  - Auto-polling live event table with pause/resume control.
-  - Full-text search (`q`) + filters for **severity**, **event type**, **source IP**, and **date range** (`start_date`, `end_date`), plus server-side **pagination**.
-  - Custom security event ingestion modal for testing live detections.
-- **Transparent Threat Scoring Engine**:
-  - **Suspicious IP detection** (threat-intel watchlist + SOC blocklist)
-  - **Brute-force login detection** (`>= 5` failed auth attempts from same IP)
-  - **Multiple failed login detection** (`2–4` failed attempts by IP/user)
-  - **Unusual access detection** (off-hours UTC access, anomalous geolocation, sensitive endpoints, privilege escalation)
-  - **Malware, Data Exfiltration & Port Scan indicators**
-- **Real-Time Animated Alerts & Threat Details**:
-  - Slide-in Framer Motion toast notifications when high/critical threats appear.
-  - Dedicated Threat Details view with risk score gauge, rule-by-rule point breakdown, evidence timeline, IP block/unblock actions, and AI threat explanations.
-- **Threat Analytics Page**: Time-series event vs. threat trends, event type breakdown, risk score histogram, top offending IPs, and triggered detection vectors.
-- **Honest Storage Mode Distinction**: Explicitly distinguishes **Live Elasticsearch Mode** (`data_source: "elasticsearch"`) from **Demo Memory Mode** (`data_source: "demo-memory"`). If Elasticsearch credentials are configured and unreachable, the API returns HTTP `503` rather than silently spoofing memory fallback data.
+**Frontend:** https://threat-lens-ai-1.vercel.app/
+
+**Backend API:**  https://threatlens-ai-backend-2y0u.onrender.com
+
+**GitHub:** YOUR-THREATLENS-GITHUB-URL
 
 ---
 
-## Architecture Diagram
+## 📌 Problem
 
-```mermaid
-flowchart TD
-    A["Security Telemetry / Demo Generator / Custom Event UI"] -->|POST /api/events or /api/demo/generate| B["FastAPI Ingestion & Validation"]
-    B --> C["Threat Scoring Engine\n(Brute Force, Multi-Fail, Suspicious IP, Unusual Access)"]
-    C --> D{"Elasticsearch Configured?"}
-    D -->|Yes| E[("Elasticsearch Cluster\nIndex: threatlens-events\nBlocklist: threatlens-blocked-ips")]
-    D -->|No| F[("Explicit Demo Memory Store\n(Non-Persistent)")]
-    E -->|Search, Filters, Pagination, Aggregations| G["FastAPI REST Endpoints\n(/stats, /events, /alerts, /analytics)"]
-    F -->|In-Memory Search & Stats| G
-    C --> H{"OPENAI_API_KEY Set?"}
-    H -->|Yes| I["OpenAI Chat Completions\n(gpt-4o-mini)"]
-    H -->|No| J["Deterministic Rules-Based\nFallback Analyst"]
-    I --> G
-    J --> G
-    G -->|JSON over HTTPS| K["React + TypeScript + Tailwind UI\n(3D Shield, 3D Globe, Charts, Live Table)"]
-```
+Cybersecurity threats are becoming increasingly sophisticated, making it difficult for organizations to continuously monitor systems and identify suspicious activities.
+
+Security teams often face challenges such as:
+
+- Detecting brute-force login attempts.
+- Identifying suspicious IP addresses.
+- Monitoring unusual access patterns.
+- Analyzing large volumes of security logs.
+- Understanding the severity of potential threats.
+- Responding quickly to critical security incidents.
+
+Traditional monitoring approaches can require significant time and manual investigation.
+
+ThreatLens AI aims to simplify cybersecurity monitoring through automated threat detection and intelligent security analysis.
 
 ---
 
-## Tech Stack
+## 💡 Solution
 
-| Layer | Technology |
-| --- | --- |
-| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Recharts, Lucide Icons |
-| **3D Graphics** | Three.js, `@react-three/fiber`, `@react-three/drei` |
-| **Backend** | Python 3.10+, FastAPI, Uvicorn, Pydantic v2 |
-| **Search & Storage** | Elasticsearch 8.x / 9.x (`threatlens-events` index) |
-| **AI Analysis** | OpenAI API (`openai` SDK) with deterministic rules-based fallback |
-| **Deployment** | Vercel (Frontend), Render (Backend), Elastic Cloud (Elasticsearch) |
+ThreatLens AI provides a centralized Security Operations Center (SOC) dashboard that helps users monitor, analyze, and respond to potential cyber threats.
+
+The platform collects security events and processes them through a behavioral detection engine.
+
+It identifies suspicious patterns, calculates threat risk scores, and generates alerts with supporting evidence.
+
+The system also uses OpenAI API to generate understandable threat explanations and recommended mitigation actions.
+
+ThreatLens AI supports both Live Elasticsearch Mode and Demo Memory Mode, allowing users to explore the platform with or without an Elasticsearch connection.
 
 ---
 
-## Project Structure
+## 🚀 Features
+
+**Interactive 3D Cyber Defense Dashboard:** Visualizes cybersecurity activity through a rotating 3D Cyber Shield, orbital radar rings, and interactive threat globe.
+
+**Real-Time Security Monitoring:** Continuously monitors incoming security events with search, severity filters, IP filters, date ranges, and pagination.
+
+**Intelligent Threat Detection:** Identifies brute-force attacks, multiple failed logins, suspicious IPs, unusual access, malware indicators, data exfiltration, and port scanning.
+
+**Transparent Threat Scoring:** Calculates risk scores using behavioral detection rules and displays rule-by-rule scoring breakdowns.
+
+**AI-Powered Threat Analysis:** Uses OpenAI API to generate threat explanations, evidence-based insights, and recommended mitigation actions.
+
+**Real-Time Threat Alerts:** Displays animated notifications for high and critical threats and provides incident investigation capabilities.
+
+**IP Blocking & Management:** Allows security teams to block and unblock suspicious IP addresses.
+
+**Threat Analytics:** Visualizes security event trends, risk score distributions, top offending IPs, event types, and detection vectors.
+
+**Security Event Ingestion:** Supports custom event ingestion, bulk ingestion, synthetic threat generation, and sample security log loading.
+
+**Elasticsearch Integration:** Stores and searches security events using Elasticsearch indices.
+
+**Demo Mode:** Allows users to explore threat detection capabilities without Elasticsearch credentials using an in-memory data store.
+
+---
+
+## 🏗️ Architecture
+
+ThreatLens AI uses a frontend, backend, threat detection, AI processing, and storage architecture.
 
 ```text
-ThreatLens-AI/
-├── backend/
-│   ├── app/
-│   │   ├── routes/
-│   │   │   ├── alerts.py        # Threat alert listing, detail, ack, AI explanation
-│   │   │   ├── dashboard.py     # Dashboard KPIs & analytics aggregations
-│   │   │   ├── events.py        # Event search, pagination, ingest, single-event AI explain
-│   │   │   └── security.py      # IP blocklist & synthetic/sample log generators
-│   │   ├── ai_analysis.py       # OpenAI integration + rules-based fallback engine
-│   │   ├── config.py            # Environment variable configuration
-│   │   ├── detection.py         # Threat scoring rules, geolocation & alert grouping
-│   │   ├── elastic.py           # Elasticsearch client, mappings, search & aggregations
-│   │   ├── generator.py         # Synthetic threat scenario generator & sample loader
-│   │   ├── main.py              # FastAPI app, CORS, healthcheck & 503 ES handler
-│   │   └── models.py            # Pydantic schemas
-│   ├── sample_logs/
-│   │   └── security_events.json # Sample threat telemetry records
-│   ├── tests/
-│   │   └── test_api.py          # Pytest integration tests
-│   ├── .env.example
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── three/
-│   │   │   │   ├── CyberShieldScene.tsx
-│   │   │   │   └── ThreatGlobeScene.tsx
-│   │   │   ├── Layout.tsx
-│   │   │   ├── SeverityBadge.tsx
-│   │   │   └── ToastNotifications.tsx
-│   │   ├── pages/
-│   │   │   ├── AlertsPage.tsx
-│   │   │   ├── AnalyticsPage.tsx
-│   │   │   ├── DashboardPage.tsx
-│   │   │   ├── LogsPage.tsx
-│   │   │   └── ThreatDetailsPage.tsx
-│   │   ├── services/api.ts
-│   │   ├── types/threat.ts
-│   │   ├── App.tsx
-│   │   ├── index.css
-│   │   └── main.tsx
-│   ├── .env.example
-│   ├── package.json
-│   ├── tailwind.config.js
-│   ├── tsconfig.json
-│   └── vercel.json
-├── render.yaml
-├── START_HERE.txt
-└── README.md
+              ┌─────────────────────────┐
+              │          USER           │
+              │   Security Dashboard    │
+              └────────────┬────────────┘
+                           │
+                           ▼
+              ┌─────────────────────────┐
+              │     React + Vite        │
+              │   TypeScript Frontend   │
+              └────────────┬────────────┘
+                           │
+                           ▼
+              ┌─────────────────────────┐
+              │     FastAPI Backend     │
+              │  Event Ingestion & API  │
+              └────────────┬────────────┘
+                           │
+                           ▼
+              ┌─────────────────────────┐
+              │  Threat Detection       │
+              │  & Risk Scoring Engine  │
+              └────────────┬────────────┘
+                           │
+              ┌────────────┴────────────┐
+              │                         │
+              ▼                         ▼
+     ┌──────────────────┐      ┌──────────────────┐
+     │  Elasticsearch   │      │   Demo Memory    │
+     │ Persistent Store │      │  Non-Persistent  │
+     └────────┬─────────┘      └────────┬─────────┘
+              │                         │
+              └────────────┬────────────┘
+                           │
+                           ▼
+              ┌─────────────────────────┐
+              │     OpenAI API          │
+              │ Threat Explanation      │
+              │   or Rules Fallback     │
+              └────────────┬────────────┘
+                           │
+                           ▼
+              ┌─────────────────────────┐
+              │   Threat Analytics      │
+              │   Alerts & Insights     │
+              └────────────┬────────────┘
+                           │
+                           ▼
+              ┌─────────────────────────┐
+              │   SOC Command Center   │
+              │  3D Visualizations      │
+              └─────────────────────────┘
 ```
 
 ---
 
-## Local Setup Instructions
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React 18 + Vite | Frontend |
+| TypeScript | Type-safe development |
+| Tailwind CSS | UI styling |
+| Framer Motion | Animations |
+| Three.js | 3D visualization |
+| React Three Fiber | 3D rendering |
+| Recharts | Analytics and charts |
+| Lucide Icons | Interface icons |
+| Python 3.10+ | Backend |
+| FastAPI | REST API development |
+| Uvicorn | Backend server |
+| Pydantic v2 | Data validation |
+| Elasticsearch 8.x / 9.x | Security log storage and search |
+| OpenAI API | AI threat analysis |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
+| GitHub | Source code management |
+
+---
+
+## ⚙️ Local Setup
 
 ### Prerequisites
-- **Python 3.10+**
-- **Node.js 20+** and **npm**
-- *(Optional)* **Elastic Cloud** deployment (leave blank to run in Demo Memory Mode)
-- *(Optional)* **OpenAI API key** (leave blank to use the rules-based explanation engine)
 
-### 1. Start the Backend (Windows PowerShell)
+- Python 3.10+
+- Node.js 20+
+- npm
+- Git
+
+Optional:
+
+- Elasticsearch Cloud account.
+- OpenAI API key.
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR-THREATLENS-GITHUB-URL
+cd ThreatLens-AI
+```
+
+### 2. Setup the Backend
+
 ```powershell
-cd ThreatLens-AI\backend
+cd backend
+
 python -m venv .venv
+
 .venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt
+
 copy .env.example .env
+```
+
+Configure your Elasticsearch and OpenAI credentials in the `.env` file.
+
+Start the backend:
+
+```bash
 uvicorn app.main:app --reload --port 8000
 ```
-- Swagger API Docs: `http://127.0.0.1:8000/docs`
-- Health Check: `http://127.0.0.1:8000/health`
 
-Run backend tests:
+Backend API:
+
+`http://127.0.0.1:8000`
+
+API Documentation:
+
+`http://127.0.0.1:8000/docs`
+
+Health Check:
+
+`http://127.0.0.1:8000/health`
+
+### 3. Setup the Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+
+npm install
+
+copy .env.example .env
+```
+
+Configure the backend URL:
+
+```env
+VITE_API_URL=http://127.0.0.1:8000
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
+
+### 4. Run Backend Tests
+
 ```powershell
-cd ThreatLens-AI\backend
+cd backend
+
 .venv\Scripts\python.exe -m pytest -v
 ```
 
-### 2. Start the Frontend (Second Terminal)
-```powershell
-cd ThreatLens-AI\frontend
-npm install
-copy .env.example .env
-npm run dev
+---
+
+## 🌐 Deployment
+
+ThreatLens AI uses separate deployment platforms for its frontend and backend.
+
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Security Event Storage | Elasticsearch Cloud |
+| AI Analysis | OpenAI API |
+| Source Code | GitHub |
+
+### Frontend – Vercel
+
+1. Import the GitHub repository into Vercel.
+2. Set the Root Directory to `frontend`.
+3. Configure the environment variable:
+
+```env
+VITE_API_URL=https://your-render-service.onrender.com
 ```
-- Open the Vite URL shown in the terminal (default `http://localhost:5173`).
+
+4. Deploy the application.
+
+### Backend – Render
+
+1. Create a new Web Service or deploy using `render.yaml`.
+2. Set the Root Directory to `backend`.
+3. Configure the build command:
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Configure the start command:
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port $PORT
+```
+
+5. Add the required Elasticsearch, OpenAI, and CORS environment variables.
+6. Deploy the backend.
 
 ---
 
-## Elasticsearch Cloud Setup Instructions
+## 🔐 Security
 
-1. Sign in to [Elastic Cloud](https://cloud.elastic.co/) and create a deployment (Elasticsearch 8.x or Serverless/9.x).
-2. Copy your **Elasticsearch Endpoint URL** (e.g., `https://my-cluster.es.us-central1.gcp.cloud.es.io`).
-3. In Kibana, open **Stack Management → API Keys → Create API Key** scoped to indices `threatlens-events` and `threatlens-blocked-ips` (`create_index`, `index`, `read`, `write`, `manage`).
-4. Set the credentials in `backend/.env`:
-   ```env
-   ELASTICSEARCH_URL=https://your-deployment.es.region.cloud.es.io
-   ELASTICSEARCH_API_KEY=your_encoded_api_key
-   ELASTICSEARCH_INDEX=threatlens-events
-   ELASTICSEARCH_BLOCKLIST_INDEX=threatlens-blocked-ips
-   ```
-5. Restart the FastAPI server. The UI status badge will switch from **DEMO MODE** to **ELASTICSEARCH** (green), and the backend will automatically create the `threatlens-events` index with typed mappings (`timestamp`, `source_ip`, `destination_ip`, `event_type`, `severity`, `username`, `action`, `risk_score`, `description`, `location`, `lat`, `lon`, `threat_tags`).
-6. Verify indexed documents in **Kibana Dev Tools**:
-   ```http
-   GET threatlens-events/_count
-   GET threatlens-events/_search
-   {
-     "size": 10,
-     "sort": [{ "timestamp": "desc" }]
-   }
-   ```
+ThreatLens AI follows security-conscious development practices.
+
+- API keys and credentials are stored in backend environment variables.
+- `.env` files are excluded from GitHub.
+- Elasticsearch credentials are never exposed to the frontend.
+- Security events are validated using Pydantic.
+- Suspicious IP addresses can be blocked through backend APIs.
+- Elasticsearch connection failures are explicitly reported.
+- Demo Memory Mode is clearly distinguished from persistent storage.
+
+**Important:** Never commit API keys, passwords, or database credentials to GitHub.
 
 ---
 
-## Deployment Instructions (Render + Vercel)
+## 🔮 Future Enhancements
 
-### Backend on Render
-1. Push your repository to GitHub.
-2. In Render, click **New + → Blueprint** (using `render.yaml`) or **New Web Service**:
-   - **Root Directory**: `backend`
-   - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-3. Configure Environment Variables on Render:
-   - `ELASTICSEARCH_URL`
-   - `ELASTICSEARCH_API_KEY`
-   - `ELASTICSEARCH_INDEX=threatlens-events`
-   - `OPENAI_API_KEY` *(optional)*
-   - `CORS_ORIGINS=https://your-app.vercel.app`
-
-### Frontend on Vercel
-1. Import the GitHub repository in Vercel.
-2. Set **Root Directory** to `frontend` (`vercel.json` is already included for SPA routing).
-3. Add Environment Variable:
-   - `VITE_API_URL=https://your-render-service.onrender.com`
-4. Deploy. Never add `ELASTICSEARCH_API_KEY` or `OPENAI_API_KEY` to Vercel/frontend environment variables.
+- Machine-learning-based anomaly detection.
+- Advanced threat intelligence integration.
+- Automated incident response.
+- Predictive threat analytics.
+- Advanced IP reputation analysis.
+- Role-based access control.
+- Detailed security incident reports.
+- Historical threat investigation.
+- Integration with additional security monitoring platforms.
 
 ---
 
-## API Documentation
+## 🔗 Project Links
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `GET` | `/health` | Returns backend health, Elasticsearch connection mode, and active AI provider. |
-| `GET` | `/api/dashboard/stats` | Returns the 5 KPI metrics, severity breakdown, recent events, and 3D globe threat nodes. |
-| `GET` | `/api/analytics?hours=24` | Returns time-series event/threat buckets, event types, threat vectors, top source IPs, and risk histogram. |
-| `GET` | `/api/events` | Search & filter logs (`q`, `severity`, `event_type`, `source_ip`, `start_date`, `end_date`, `page`, `page_size`). |
-| `POST` | `/api/events` | Ingest a single security event, run threat scoring, and store in Elasticsearch/demo store. |
-| `POST` | `/api/events/batch` | Bulk ingest up to 500 security events. |
-| `GET` | `/api/events/{event_id}` | Fetch full details and rule breakdown for a single event. |
-| `POST` | `/api/events/{event_id}/explain` | Generate AI or rules-based explanation for a single event. |
-| `GET` | `/api/alerts` | List correlated high/critical threat alerts grouped by source IP. |
-| `GET` | `/api/alerts/{alert_id}` | Get full incident details and evidence timeline for an alert. |
-| `POST` | `/api/alerts/{alert_id}/explain` | Generate AI or rules-based threat explanation for an alert. |
-| `POST` | `/api/alerts/{alert_id}/acknowledge` | Mark an alert as acknowledged. |
-| `GET` | `/api/blocked-ips` | List blocked IP addresses. |
-| `POST` | `/api/blocked-ips/block` | Block an IP address (`{ "ip": "...", "reason": "..." }`). |
-| `POST` | `/api/blocked-ips/unblock` | Unblock an IP address (`{ "ip": "..." }`). |
-| `POST` | `/api/demo/generate` | Generate synthetic security events (`{ "count": 35, "scenario": "mixed" }`). |
-| `POST` | `/api/demo/load-samples` | Load curated events from `backend/sample_logs/security_events.json`. |
+**Live Demo:**
+
+**Live Application:** https://vercel.com/jahnavikore15-7271s-projects/threat-lens-ai-1
+
+**GitHub Repository:** YOUR-THREATLENS-GITHUB-URL
+
 
 ---
 
-## Recording the Demo Video
+## 👩‍💻 Author
 
-Follow this 2–3 minute walkthrough script when recording your demo:
+**K. Sai Jahnavi**
 
-1. **Architecture & Status (0:00–0:25)**:
-   - Show the **SOC Dashboard** landing hero with the rotating **3D Cyber Shield** and highlight the top-right badge showing **ELASTICSEARCH** (or **DEMO MODE**).
-2. **Live Threat Generation & 3D Globe (0:25–0:55)**:
-   - Click **Generate Synthetic Threats** (or **Load Sample Logs**).
-   - Point out the animated slide-in **Real-Time Alert Toast**, the updated 5 KPI cards, and hover over glowing markers & moving attack arcs on the **3D Threat Globe**.
-3. **Log Explorer Search & Filters (0:55–1:25)**:
-   - Open **Log Explorer**, search by keyword or IP (e.g., `185.220.101.42`), filter by `critical` severity and date range, and demonstrate pagination or **Ingest Event**.
-4. **Alerts, IP Blocking & AI Threat Details (1:25–2:15)**:
-   - Open **Threat Alerts**, click **Block IP** on a brute-force attacker (showing Blocked IP count increment), then open **Details & AI**.
-   - Show the rule-by-rule risk score breakdown and click **Generate AI Threat Explanation** to display the tailored analysis and mitigations.
-5. **Threat Analytics & Elastic Verification (2:15–2:45)**:
-   - Open **Threat Analytics** and toggle `1H` / `24H` / `7D` trend charts.
-   - *(If Elastic Cloud is connected)* Switch to Kibana Dev Tools and run `GET threatlens-events/_count` to prove live Elasticsearch indexing.
+B.Tech AIML Student | AI & ML Enthusiast | Developer
+
+GitHub: https://github.com/jahnavikore15-code
+
+---
+
+## ⚠️ Disclaimer
+
+ThreatLens AI is designed for cybersecurity monitoring, threat analysis, and educational purposes.
+
+Threat scores and AI-generated explanations are intended to support security investigation and decision-making. They do not guarantee the identification of every threat or replace professional security assessment.
+
+---
+
+**ThreatLens AI — See the Threat. Understand the Risk. Act Before It's Too Late.**
