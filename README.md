@@ -22,7 +22,7 @@ ThreatLens AI uses FastAPI for backend processing, Elasticsearch for security ev
 
 **Backend API:**  https://threatlens-ai-backend-2y0u.onrender.com
 
-**GitHub:** YOUR-THREATLENS-GITHUB-URL
+**GitHub:** https://github.com/jahnavikore15-code/ThreatLens-AI
 
 ---
 
@@ -341,7 +341,7 @@ ThreatLens AI follows security-conscious development practices.
 
 **Live Application:** https://vercel.com/jahnavikore15-7271s-projects/threat-lens-ai-1
 
-**GitHub Repository:** YOUR-THREATLENS-GITHUB-URL
+**Medium Link:** https://medium.com/@jahnavikore15/threatlens-ai-building-an-intelligent-cyber-threat-detection-platform-b827e8004010?sharedUserId=jahnavikore15
 
 
 ---
