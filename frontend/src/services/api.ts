@@ -9,7 +9,10 @@ import type {
   ThreatAlert,
 } from '../types/threat';
 
-const BASE_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
+const BASE_URL = (
+  import.meta.env.VITE_API_URL ||
+  'https://threatlens-ai-backend-2y0u.onrender.com'
+).replace(/\/$/, '');
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(`${BASE_URL}${path}`, {
